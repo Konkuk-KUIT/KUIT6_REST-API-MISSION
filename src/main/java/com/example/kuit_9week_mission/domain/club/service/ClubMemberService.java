@@ -55,10 +55,11 @@ public class ClubMemberService {
      */
     @Transactional(readOnly = true)
     public MyClubsResponse getMyClubs(Long studentId) {
-        // 학생 이름 조회
-        String studentName = studentRepository.findNameById(studentId);
 
-        // 가입한 동아리 이름 목록 조회
+        String studentName = studentRepository.findById(studentId)
+                .orElseThrow(() -> new RuntimeException("학생 없음"))
+                .name();
+
         List<String> clubNames = clubMemberRepository.findClubNamesByStudentId(studentId);
 
         return new MyClubsResponse(studentName, clubNames);

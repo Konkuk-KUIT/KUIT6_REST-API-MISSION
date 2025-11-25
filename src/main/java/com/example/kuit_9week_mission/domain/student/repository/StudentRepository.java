@@ -43,15 +43,4 @@ public class StudentRepository {
 
         jdbc.update(sql, name, studentId);
     }
-
-    //ViewMyClubs
-    public String findNameById(Long studentId) {
-        String sql = """
-            SELECT name
-            FROM student
-            WHERE student_id = ?
-            """;
-
-        return jdbc.queryForObject(sql, String.class, studentId);
-    }
 }
