@@ -8,6 +8,7 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
 import java.sql.ResultSet;
+import java.util.List;
 
 @Repository
 @RequiredArgsConstructor
@@ -21,5 +22,45 @@ public class ClubRepository {
             rs.getString("description"),
             ClubStatus.valueOf(rs.getString("status"))
     );
+
+    public List<Club> findScroll(ClubStatus status, Long lastId, int size) {
+        String sql = """
+            SELECT club_id, name, description, status
+            FROM club
+            WHERE status = ?
+              AND (? IS NULL OR club_id < ?)
+            ORDER BY club_id DESC
+            LIMIT ?
+        """;
+
+        return jdbc.query(
+                sql,
+                MAPPER,
+                status.name(),
+                lastId, lastId,
+                size
+        );
+    }
+
+    public int updateClub(Long clubId, String name, String description) {
+        String sql = """
+        UPDATE club
+        SET name = ?, description = ?
+        WHERE club_id = ?
+    """;
+
+        return jdbc.update(sql, name, description, clubId);
+    }
+
+    public void deleteClub(Long clubId) {
+        String sql = """
+        DELETE FROM club
+        WHERE club_id = ?
+        """;
+
+        jdbc.update(sql, clubId);
+    }
+
+
 
 }
