@@ -7,6 +7,7 @@ import com.example.kuit_9week_mission.global.common.exception.CustomException;
 import com.example.kuit_9week_mission.global.common.response.ErrorCode;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
@@ -23,4 +24,8 @@ public class StudentService {
     }
 
     // TODO 4: 현재 로그인한 학생 이름 수정하기(토큰 필요) - PATCH
+    @Transactional
+    public void updateStudentName(Long studentId, String name) {
+        studentRepository.updateName(studentId, name);
+    }
 }

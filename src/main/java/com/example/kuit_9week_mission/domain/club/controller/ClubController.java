@@ -5,6 +5,7 @@ import com.example.kuit_9week_mission.domain.auth.dto.response.ClubScrollRespons
 import com.example.kuit_9week_mission.domain.club.model.ClubStatus;
 import com.example.kuit_9week_mission.domain.club.service.ClubMemberService;
 import com.example.kuit_9week_mission.domain.club.service.ClubService;
+import com.example.kuit_9week_mission.global.common.auth.StudentId;
 import com.example.kuit_9week_mission.global.common.response.ApiResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -44,6 +45,16 @@ public class ClubController {
             @PathVariable Long clubId
     ) {
         clubService.deleteClub(clubId);
+        return ApiResponse.ok(null);
+    }
+
+    // TODO 5: 동아리 가입
+    @PostMapping("/{clubId}/join")
+    public ApiResponse<Void> joinClub(
+            @PathVariable Long clubId,
+            @StudentId Long studentId
+    ) {
+        clubMemberService.joinClub(clubId, studentId);
         return ApiResponse.ok(null);
     }
 }

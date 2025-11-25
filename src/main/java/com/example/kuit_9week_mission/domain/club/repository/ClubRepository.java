@@ -61,6 +61,17 @@ public class ClubRepository {
         jdbc.update(sql, clubId);
     }
 
+    public boolean existsActiveById(Long clubId) {
+        String sql = """
+            SELECT COUNT(*)
+            FROM club
+            WHERE club_id = ? AND status = 'ACTIVE'
+            """;
+
+        Integer count = jdbc.queryForObject(sql, Integer.class, clubId);
+        return count != null && count > 0;
+    }
+
 
 
 }
