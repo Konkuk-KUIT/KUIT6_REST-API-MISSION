@@ -1,8 +1,15 @@
 package com.example.kuit_9week_mission.domain.club.service;
 
+import com.example.kuit_9week_mission.domain.club.dto.response.ClubListResponse;
+import com.example.kuit_9week_mission.domain.club.dto.response.ClubResponse;
+import com.example.kuit_9week_mission.domain.club.model.Club;
+import com.example.kuit_9week_mission.domain.club.model.ClubStatus;
 import com.example.kuit_9week_mission.domain.club.repository.ClubRepository;
+import com.example.kuit_9week_mission.global.common.response.ApiResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -31,6 +38,20 @@ public class ClubService {
      *   "timestamp": "2025-10-24T00:37:07.469931"
      * }
      */
+    public ClubListResponse getAllClubs(Long clubId, int limit, String status) {
+        List<Club> clubs = clubRepository.findAll(clubId, limit, status);
+
+        boolean hasNext = false;
+        System.out.println("지금이야 "+ clubs.size());
+        if (clubs.size() > limit) {
+            System.out.println("지금이야 "+ clubs.size());
+            hasNext = true;
+            clubs.remove(limit);
+        }
+        Long nextCursorId = clubs.isEmpty() ? null : clubs.get(0).clubId();
+        return ClubListResponse.of(clubs, nextCursorId, hasNext);
+    }
+
 
     // TODO 2: 동아리 정보 수정 기능 구현(토큰 불필요) - PUT
 
