@@ -44,4 +44,14 @@ public class ClubRepository {
         jdbc.update(sql,clubUpdateRequest.name(), clubUpdateRequest.description(), clubId);
     }
 
+    public Club findById(Long clubId) {
+        String sql = "SELECT * FROM Clubs WHERE club_id = ?";
+        return jdbc.queryForObject(sql, MAPPER, clubId);
+    }
+
+    public void deleteById(Long clubId) {
+        String sql = "DELETE FROM Clubs WHERE club_id = ?";
+        jdbc.update(sql, clubId);
+    }
+
 }

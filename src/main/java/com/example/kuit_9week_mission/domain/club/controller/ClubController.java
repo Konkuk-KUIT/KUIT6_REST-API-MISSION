@@ -3,6 +3,7 @@ package com.example.kuit_9week_mission.domain.club.controller;
 import com.example.kuit_9week_mission.domain.club.dto.request.ClubUpdateRequest;
 import com.example.kuit_9week_mission.domain.club.dto.response.ClubListResponse;
 import com.example.kuit_9week_mission.domain.club.dto.response.ClubResponse;
+import com.example.kuit_9week_mission.domain.club.model.Club;
 import com.example.kuit_9week_mission.domain.club.model.ClubStatus;
 import com.example.kuit_9week_mission.domain.club.service.ClubMemberService;
 import com.example.kuit_9week_mission.domain.club.service.ClubService;
@@ -33,5 +34,11 @@ public class ClubController {
             @RequestBody ClubUpdateRequest clubUpdateRequest
             ){
         return ApiResponse.ok(clubService.findClubById(clubId, clubUpdateRequest));
+    }
+    @DeleteMapping("/{clubId}")
+    public ApiResponse<Club> deleteClub(
+            @PathVariable Long clubId
+    ){
+        return ApiResponse.ok(clubService.deleteClubById(clubId));
     }
 }
