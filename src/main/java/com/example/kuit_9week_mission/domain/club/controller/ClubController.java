@@ -1,6 +1,8 @@
 package com.example.kuit_9week_mission.domain.club.controller;
 
+import com.example.kuit_9week_mission.domain.club.dto.request.ClubUpdateRequest;
 import com.example.kuit_9week_mission.domain.club.dto.response.ClubListResponse;
+import com.example.kuit_9week_mission.domain.club.dto.response.ClubResponse;
 import com.example.kuit_9week_mission.domain.club.model.ClubStatus;
 import com.example.kuit_9week_mission.domain.club.service.ClubMemberService;
 import com.example.kuit_9week_mission.domain.club.service.ClubService;
@@ -23,5 +25,13 @@ public class ClubController {
             @RequestParam ClubStatus status
     ) {
         return ApiResponse.ok(clubService.getAllClubs(clubId, 5, status.toString()));
+    }
+
+    @PostMapping("/{clubId}")
+    public ApiResponse<ClubResponse> fixClub(
+            @PathVariable Long clubId,
+            @RequestBody ClubUpdateRequest clubUpdateRequest
+            ){
+        return ApiResponse.ok(clubService.findClubById(clubId, clubUpdateRequest));
     }
 }

@@ -8,8 +8,10 @@ Long clubId,
 String name,
 String description
 ){
-    public static ClubResponse from(Club club) {
+    public static ClubResponse from(Long clubId,
+                                    String name,
+                                    String description) {
         return new ClubResponse(
-                club.clubId(), club.name(), club.description()
+                clubId, name, description
         );
     }}

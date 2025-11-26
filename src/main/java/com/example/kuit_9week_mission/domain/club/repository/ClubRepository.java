@@ -1,5 +1,7 @@
 package com.example.kuit_9week_mission.domain.club.repository;
 
+import com.example.kuit_9week_mission.domain.club.dto.request.ClubUpdateRequest;
+import com.example.kuit_9week_mission.domain.club.dto.response.ClubResponse;
 import com.example.kuit_9week_mission.domain.club.model.Club;
 import com.example.kuit_9week_mission.domain.club.model.ClubStatus;
 import lombok.RequiredArgsConstructor;
@@ -35,6 +37,11 @@ public class ClubRepository {
             sql.append(" ORDER BY club_id DESC LIMIT ?");
             return jdbc.query(sql.toString(), MAPPER, status, limit + 1);
         }
+    }
+
+    public void fixById(Long clubId, ClubUpdateRequest clubUpdateRequest) {
+        String sql = "UPDATE Clubs SET name = ?, description = ? WHERE club_id = ?";
+        jdbc.update(sql,clubUpdateRequest.name(), clubUpdateRequest.description(), clubId);
     }
 
 }
