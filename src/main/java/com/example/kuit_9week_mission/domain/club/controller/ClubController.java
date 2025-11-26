@@ -35,6 +35,7 @@ public class ClubController {
             ){
         return ApiResponse.ok(clubService.findClubById(clubId, clubUpdateRequest));
     }
+
     @DeleteMapping("/{clubId}")
     public ApiResponse<Club> deleteClub(
             @PathVariable Long clubId

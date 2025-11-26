@@ -42,7 +42,6 @@ public class ClubService {
         List<Club> clubs = clubRepository.findAll(clubId, limit, status);
 
         boolean hasNext = false;
-        System.out.println("지금이야 "+ clubs.size());
         if (clubs.size() > limit) {
             System.out.println("지금이야 "+ clubs.size());
             hasNext = true;

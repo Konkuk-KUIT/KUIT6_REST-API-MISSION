@@ -1,5 +1,6 @@
 package com.example.kuit_9week_mission.domain.student.repository;
 
+import com.example.kuit_9week_mission.domain.student.dto.request.StudentUpdateRequest;
 import com.example.kuit_9week_mission.domain.student.model.Student;
 import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -31,5 +32,10 @@ public class StudentRepository {
     public Optional<Student> findById(Long studentId) {
         String sql = "SELECT student_id, student_number, name FROM Students WHERE student_id = ?";
         return jdbc.query(sql, MAPPER, studentId).stream().findFirst();
+    }
+
+    public void update(Long studentId, StudentUpdateRequest studentUpdateRequest) {
+        String sql = "UPDATE Students SET name = ? WHERE student_id = ?";
+        jdbc.update(sql, studentUpdateRequest.name(), studentId);
     }
 }
