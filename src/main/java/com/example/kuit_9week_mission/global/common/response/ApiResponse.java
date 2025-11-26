@@ -1,5 +1,6 @@
 package com.example.kuit_9week_mission.global.common.response;
 
+import com.example.kuit_9week_mission.domain.club.dto.ClubListResponse;
 import com.fasterxml.jackson.annotation.JsonInclude;
 
 import java.time.LocalDateTime;
@@ -12,6 +13,7 @@ public record ApiResponse<T>(
         T data,
         LocalDateTime timestamp
 ) {
+
     public static <T> ApiResponse<T> ok(SuccessCode successCode, T data) {
         return new ApiResponse<>(true, successCode.getCode(), successCode.getMessage(), data, LocalDateTime.now());
     }

@@ -5,5 +5,4 @@ public record Club(
         String name,
         String description,
         ClubStatus status
-) {
-}
+){}

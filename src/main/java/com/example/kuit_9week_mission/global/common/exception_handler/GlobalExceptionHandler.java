@@ -13,6 +13,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -77,7 +78,16 @@ public class GlobalExceptionHandler {
     }
 
     // TODO: 더 세분화하고싶은 예외는 직접 추가
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ApiResponse<Void> handleNoResourceFoundException(NoResourceFoundException e) {
+        // ERROR 레벨 대신 WARN이나 INFO로 낮춰서 로그가 덜 무섭게 찍히도록 변경
+        log.warn("[NoResourceFound] {}", e.getMessage());
 
+        // ErrorCode에 NOT_FOUND 관련 코드가 있다면 그것을 사용하세요.
+        // 만약 없다면 ErrorCode.BAD_REQUEST를 쓰거나, 새로 추가해야 합니다.
+        return ApiResponse.fail(ErrorCode.METHOD_NOT_ALLOWED);
+    }
     // 기타 모든 예외
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     @ExceptionHandler(Exception.class)
