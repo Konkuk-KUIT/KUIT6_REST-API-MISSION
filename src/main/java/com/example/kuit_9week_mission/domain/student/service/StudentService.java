@@ -23,4 +23,11 @@ public class StudentService {
     }
 
     // TODO 4: 현재 로그인한 학생 이름 수정하기(토큰 필요) - PATCH
+    public String updateStudent(Long studentId, String name) {
+
+        int result = studentRepository.updateStudent(studentId, name);
+        if(result == 0) throw new CustomException(ErrorCode.NOT_FOUND);
+
+        return "학생 정보 수정이 완료되었습니다.";
+    }
 }
