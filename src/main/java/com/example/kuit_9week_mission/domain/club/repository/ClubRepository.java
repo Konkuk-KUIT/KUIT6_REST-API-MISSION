@@ -9,6 +9,7 @@ import org.springframework.stereotype.Repository;
 
 import java.sql.ResultSet;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 @RequiredArgsConstructor
@@ -44,12 +45,11 @@ public class ClubRepository {
         jdbc.update(sql, clubName, description, clubId);
     }
 
-    public Club findByClubId(Long clubId) {
+    public Optional<Club> findByClubId(Long clubId) {
         String sql = """
                 SELECT * FROM Clubs WHERE club_id=?
                 """;
-        List<Club> result = jdbc.query(sql, MAPPER, clubId);
-        return result.get(0);
+        return jdbc.query(sql, MAPPER, clubId).stream().findFirst();
     }
 
     public void deleteClub(Long clubId) {
