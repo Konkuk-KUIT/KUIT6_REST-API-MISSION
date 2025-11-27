@@ -43,14 +43,13 @@ public class ClubMemberRepository {
             rs.getString("description"),
             ClubStatus.valueOf(rs.getString("status"))
     );
-    public List<Club> findById(Long studentId) {
+    public List<String> findById(Long studentId) {
         String sql = """
-                SELECT * FROM Club_Members
+                SELECT Clubs.name FROM Club_Members
                 JOIN Clubs ON Club_Members.club_id = Clubs.club_id
-                WHERE student_id = ?
-                GROUP BY Club_Members.student_id
+                WHERE Club_Members.student_id = ?
                 """;
-        List<Club> clubList = jdbc.query(sql,MAPPER, studentId);
+        List<String> clubList = jdbc.queryForList(sql, String.class, studentId);
         return clubList;
     }
 

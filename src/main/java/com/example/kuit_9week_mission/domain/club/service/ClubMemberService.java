@@ -11,10 +11,7 @@ import com.example.kuit_9week_mission.domain.student.repository.StudentRepositor
 import com.example.kuit_9week_mission.global.common.exception.CustomException;
 import com.example.kuit_9week_mission.global.common.response.ErrorCode;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.Mapping;
-import org.springframework.web.bind.annotation.PostMapping;
 
 import java.util.List;
 
@@ -56,12 +53,12 @@ public class ClubMemberService {
      *   "timestamp": "2025-10-24T00:37:07.469931"
      * }
      */
-    public StudentClubList getClubs(Long studentId) {
+    public StudentClubList<String> getClubs(Long studentId) {
         Student targetStd = studentRepository.findById(studentId)
                 .orElseThrow(() -> new CustomException(ErrorCode.NOT_FOUND, new IllegalArgumentException("해당 학생 찾을 수 없습니다")));
 
-        List<Club> clubList = clubMemberRepository.findById(studentId);
-        return new StudentClubList(targetStd.name(), clubList);
+        List<String> clubList = clubMemberRepository.findById(studentId);
+        return new StudentClubList<>(targetStd.name(), clubList);
     }
 
 }

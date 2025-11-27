@@ -4,8 +4,8 @@ import com.example.kuit_9week_mission.domain.club.model.Club;
 
 import java.util.List;
 
-public record StudentClubList(
+public record StudentClubList<T>(
         String studentName,
-        List<Club> clubNames
+        List<T> clubNames
 ) {
 }
