@@ -8,6 +8,8 @@ import com.example.kuit_9week_mission.global.common.response.ErrorCode;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 @RequiredArgsConstructor
 public class StudentService {
@@ -22,5 +24,10 @@ public class StudentService {
         return StudentInfoResponse.from(student);
     }
 
+
     // TODO 4: 현재 로그인한 학생 이름 수정하기(토큰 필요) - PATCH
+    public void updateStudentInfo(Long studentId, String name) {
+        studentRepository.updata(studentId, name);
+    }
+
 }
