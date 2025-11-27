@@ -34,4 +34,14 @@ public class ClubRepository {
             """;
         return jdbc.query(sql, MAPPER, cursor, status.name(), size + 1);
     }
+
+    public void updateClub (Long clubId, String clubName, String description) {
+        String sql = """
+                UPDATE Clubs
+                SET name = ?, description = ?
+                WHERE club_id =?
+                """;
+        jdbc.update(sql, clubName, description, clubId);
+
+    }
 }

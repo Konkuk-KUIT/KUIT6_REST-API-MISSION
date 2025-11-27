@@ -1,6 +1,5 @@
 package com.example.kuit_9week_mission.domain.club.service;
 
-import com.example.kuit_9week_mission.domain.club.dto.request.ClubCursorRequest;
 import com.example.kuit_9week_mission.domain.club.dto.response.ClubInfoResponse;
 import com.example.kuit_9week_mission.domain.club.dto.response.ClubListResponse;
 import com.example.kuit_9week_mission.domain.club.model.Club;
@@ -53,6 +52,10 @@ public class ClubService {
     }
 
     // TODO 2: 동아리 정보 수정 기능 구현(토큰 불필요) - PUT
+    public ClubInfoResponse update(Long clubId, String clubName, String description) {
+        clubRepository.updateClub(clubId, clubName, description);
+        return new ClubInfoResponse(clubId, clubName, description);
+    }
 
     // TODO 3: 동아리 삭제 기능 구현(토큰 불필요) - DELETE
 }
