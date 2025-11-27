@@ -1,14 +1,13 @@
 package com.example.kuit_9week_mission.domain.student.controller;
 
+import com.example.kuit_9week_mission.domain.club.dto.response.StudentClubList;
 import com.example.kuit_9week_mission.domain.club.service.ClubMemberService;
 import com.example.kuit_9week_mission.domain.student.dto.response.StudentInfoResponse;
 import com.example.kuit_9week_mission.domain.student.service.StudentService;
 import com.example.kuit_9week_mission.global.common.auth.StudentId;
 import com.example.kuit_9week_mission.global.common.response.ApiResponse;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/students")
@@ -23,6 +22,21 @@ public class StudentController {
     @GetMapping("/me")
     public ApiResponse<StudentInfoResponse> me(@StudentId Long studentId) {
         return ApiResponse.ok(studentService.getStudentInfo(studentId));
+    }
+
+    @PatchMapping("/update")
+    public ApiResponse<StudentInfoResponse> update(@StudentId Long studentId, @RequestParam(name = "name") String name) {
+        return ApiResponse.ok(studentService.updateStudentInfo(studentId, name));
+    }
+
+    @PostMapping("/signup")
+    public ApiResponse<StudentInfoResponse> signup(@StudentId Long studentId, @RequestParam(name = "club_id") Long clubId) {
+        return ApiResponse.ok(clubMemberService.signup(studentId, clubId));
+    }
+
+    @GetMapping("/clublist")
+    public ApiResponse<StudentClubList> getClubList(@StudentId Long studentId) {
+        return ApiResponse.ok(clubMemberService.getClubs(studentId));
     }
 
 }

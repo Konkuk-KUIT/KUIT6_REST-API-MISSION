@@ -23,4 +23,9 @@ public class StudentService {
     }
 
     // TODO 4: 현재 로그인한 학생 이름 수정하기(토큰 필요) - PATCH
+    public StudentInfoResponse updateStudentInfo(Long studentId, String changedName) {
+        Student student = studentRepository.updateById(studentId, changedName)
+                .orElseThrow(() -> new CustomException(ErrorCode.NOT_FOUND, new IllegalArgumentException("해당하는 학생이 없습니다")));
+        return StudentInfoResponse.from(student);
+    }
 }
