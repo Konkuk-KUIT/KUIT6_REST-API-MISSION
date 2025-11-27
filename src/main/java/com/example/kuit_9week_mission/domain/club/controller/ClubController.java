@@ -30,4 +30,9 @@ public class ClubController {
     public ApiResponse<ClubInfoResponse> updateClub(@RequestParam(name = "club_id") Long clubId, @RequestBody ClubUpdateRequest request) {
         return ApiResponse.ok(clubService.update(clubId, request.name(), request.description()));
     }
+
+    @DeleteMapping("/delete")
+    public ApiResponse<ClubInfoResponse> deleteClub(@RequestParam(name = "club_id") Long clubId) {
+        return ApiResponse.ok(clubService.delete(clubId));
+    }
 }

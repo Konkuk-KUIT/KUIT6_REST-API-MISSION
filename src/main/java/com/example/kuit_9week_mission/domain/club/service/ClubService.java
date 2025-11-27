@@ -58,4 +58,9 @@ public class ClubService {
     }
 
     // TODO 3: 동아리 삭제 기능 구현(토큰 불필요) - DELETE
+    public ClubInfoResponse delete(Long clubId) {
+        Club deletedClub = clubRepository.findByClubId(clubId);
+        clubRepository.deleteClub(clubId);
+        return new ClubInfoResponse(clubId, deletedClub.name(), deletedClub.description());
+    }
 }
