@@ -9,9 +9,13 @@ import org.springframework.http.HttpStatus;
 public enum ErrorCode {
     INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, 50000, "서버 내부 오류가 발생했습니다."),
     BAD_REQUEST(HttpStatus.BAD_REQUEST, 40000, "잘못된 요청입니다."),
+    CLUB_INACTIVE(HttpStatus.BAD_REQUEST, 40001, "비활성화된 동아리입니다."),
+    ALREADY_ASSIGNED(HttpStatus.BAD_REQUEST, 40002, "이미 가입된 동아리입니다."),
     UNAUTHORIZED(HttpStatus.UNAUTHORIZED, 40100, "인증에 실패했습니다."),
     FORBIDDEN(HttpStatus.FORBIDDEN, 40300, "권한이 없습니다."),
     NOT_FOUND(HttpStatus.NOT_FOUND, 40400, "리소스를 찾을 수 없습니다."),
+    STUDENT_NOT_FOUND(HttpStatus.NOT_FOUND, 40401, "학생을 찾을 수 없습니다."),
+    CLUB_NOT_FOUND(HttpStatus.NOT_FOUND, 40402, "동아리를 찾을 수 없습니다."),
     METHOD_NOT_ALLOWED(HttpStatus.METHOD_NOT_ALLOWED, 40500, "허용되지 않은 Http 메서드입니다.");
 
     private final HttpStatus httpStatus;

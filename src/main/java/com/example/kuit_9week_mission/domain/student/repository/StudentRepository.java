@@ -32,4 +32,9 @@ public class StudentRepository {
         String sql = "SELECT student_id, student_number, name FROM Students WHERE student_id = ?";
         return jdbc.query(sql, MAPPER, studentId).stream().findFirst();
     }
+
+    public int updateStudent(long studentId, String name) {
+        String sql = "UPDATE Students SET name = ? WHERE student_id = ?";
+        return jdbc.update(sql, name, studentId);
+    }
 }
