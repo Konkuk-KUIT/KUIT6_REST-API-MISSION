@@ -1,14 +1,13 @@
 package com.example.kuit_9week_mission.domain.student.controller;
 
 import com.example.kuit_9week_mission.domain.club.service.ClubMemberService;
+import com.example.kuit_9week_mission.domain.student.dto.request.StudentNameRequest;
 import com.example.kuit_9week_mission.domain.student.dto.response.StudentInfoResponse;
 import com.example.kuit_9week_mission.domain.student.service.StudentService;
 import com.example.kuit_9week_mission.global.common.auth.StudentId;
 import com.example.kuit_9week_mission.global.common.response.ApiResponse;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/students")
@@ -23,6 +22,12 @@ public class StudentController {
     @GetMapping("/me")
     public ApiResponse<StudentInfoResponse> me(@StudentId Long studentId) {
         return ApiResponse.ok(studentService.getStudentInfo(studentId));
+    }
+
+    @PatchMapping
+    public ApiResponse<String> updateStudentName(@StudentId Long studentId, @RequestBody StudentNameRequest req) {
+        studentService.updateName(studentId, req.name());
+        return ApiResponse.ok("학생 이름 수정 성공");
     }
 
 }
