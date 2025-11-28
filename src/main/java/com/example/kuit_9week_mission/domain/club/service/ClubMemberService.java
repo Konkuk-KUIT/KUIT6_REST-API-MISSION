@@ -15,6 +15,9 @@ public class ClubMemberService {
     private final ClubMemberRepository clubMemberRepository;
 
     // TODO 5: 현재 로그인한 학생의 동아리 가입 기능 구현(토큰 필요) - POST
+    public void join(Long studentId, Long clubId) {
+        clubMemberRepository.join(studentId, clubId);
+    }
 
     // TODO 6: 현재 로그인한 학생이 속해있는 동아리 목록 조회(토큰 필요) - (학생의 이름 & 동아리 이름 모두 반환 => JOIN 잘 활용하기) - GET
     /*
