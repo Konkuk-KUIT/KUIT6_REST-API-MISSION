@@ -79,12 +79,21 @@ public class ClubService {
     public void modifyClub(Long clubId, ClubUpdateRequest request){
         int Rows= clubRepository.updateClub(clubId, request.getClubName(), request.getDescription());
 
-        if(Rows<0){
+        if(Rows<=0){
+            throw new CustomException(ErrorCode.NOT_FOUND);
+        }
+    }
+    // TODO 3: 동아리 삭제 기능 구현(토큰 불필요) - DELETE
+    @Transactional
+    public void deleteClub(Long clubId) {
+        int delete= clubRepository.DeleteClub(clubId);
+        // TODO JPA에서는 먼저 check 하고 돌리기
+        if(delete<=0){
             throw new CustomException(ErrorCode.NOT_FOUND);
         }
     }
 
 
-    // TODO 3: 동아리 삭제 기능 구현(토큰 불필요) - DELETE
+
 
 }

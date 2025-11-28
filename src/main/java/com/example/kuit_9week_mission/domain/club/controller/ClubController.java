@@ -38,4 +38,11 @@ public class ClubController {
         clubService.modifyClub(clubId,request);
         return ApiResponse.ok("동아리 수정을 완료했습니다.");
     }
+    @DeleteMapping("/{clubId}")
+    public ApiResponse<String> deleteClubs(
+            @PathVariable Long clubId
+    ){
+        clubService.deleteClub(clubId);
+        return ApiResponse.ok("동아리 삭제를 완료했습니다.");
+    }
 }

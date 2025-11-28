@@ -51,4 +51,9 @@ public class ClubRepository {
         String sql = "UPDATE Clubs SET name = ?, description = ? WHERE club_id = ?";
         return jdbc.update(sql, name, description, clubId);
     }
+
+    public int DeleteClub(Long clubId) {
+        String sql = "DELETE FROM Clubs WHERE club_id = ?";
+        return jdbc.update(sql, clubId);
+    }
 }
