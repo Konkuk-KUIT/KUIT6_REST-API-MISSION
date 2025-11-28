@@ -32,8 +32,6 @@ public class ClubService {
      * }
      */
 
-    ㄴ
-
     // TODO 2: 동아리 정보 수정 기능 구현(토큰 불필요) - PUT
 
     // TODO 3: 동아리 삭제 기능 구현(토큰 불필요) - DELETE
