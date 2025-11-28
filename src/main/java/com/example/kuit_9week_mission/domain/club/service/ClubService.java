@@ -3,6 +3,7 @@ package com.example.kuit_9week_mission.domain.club.service;
 import com.example.kuit_9week_mission.domain.club.model.Club;
 import com.example.kuit_9week_mission.domain.club.model.ClubList;
 import com.example.kuit_9week_mission.domain.club.model.ClubStatus;
+import com.example.kuit_9week_mission.domain.club.model.ClubUpdate;
 import com.example.kuit_9week_mission.domain.club.repository.ClubRepository;
 import com.example.kuit_9week_mission.global.common.response.ApiResponse;
 import lombok.RequiredArgsConstructor;
@@ -16,7 +17,7 @@ public class ClubService {
 
     private final ClubRepository clubRepository;
 
-    // TODO 1: 동아리 목록 조회 기능 구현(토큰 불필요) - GET (무한 스크롤 - 각 페이지당 5개의 데이터를 보여줄 것 & status 기반 필터링)
+    // 1: 동아리 목록 조회 기능 구현(토큰 불필요) - GET (무한 스크롤 - 각 페이지당 5개의 데이터를 보여줄 것 & status 기반 필터링)
     /**
      * 응답 DTO 구조는 아래와 같은 형태를 따를 것
      * {
@@ -51,6 +52,12 @@ public class ClubService {
     }
 
     // TODO 2: 동아리 정보 수정 기능 구현(토큰 불필요) - PUT
+    public void clubUpdate(Long clubId, ClubUpdate clubInfo) {
+        String name = clubInfo.name();
+        String description = clubInfo.description();
+
+        clubRepository.update(clubId, name, description);
+    }
 
     // TODO 3: 동아리 삭제 기능 구현(토큰 불필요) - DELETE
 }

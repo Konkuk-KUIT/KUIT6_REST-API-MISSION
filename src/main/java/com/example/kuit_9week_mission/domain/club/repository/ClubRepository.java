@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import java.sql.ResultSet;
 import java.util.List;
@@ -38,6 +39,11 @@ public class ClubRepository {
         }
 
         return jdbc.query(sql, MAPPER, params);
+    }
+
+    public void update(Long clubId, String name, String description) {
+        String sql = "UPDATE clubs SET name = ?, description = ? WHERE club_id = ?";
+        jdbc.update(sql, name, description, clubId);
     }
 
 }
