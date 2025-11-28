@@ -2,6 +2,7 @@ package com.example.kuit_9week_mission.domain.club.controller;
 
 import com.example.kuit_9week_mission.domain.club.dto.ClubListResponse;
 import com.example.kuit_9week_mission.domain.club.dto.ClubRequest;
+import com.example.kuit_9week_mission.domain.club.dto.MyClubResponse;
 import com.example.kuit_9week_mission.domain.club.model.ClubStatus;
 import com.example.kuit_9week_mission.domain.club.service.ClubMemberService;
 import com.example.kuit_9week_mission.domain.club.service.ClubService;
@@ -57,5 +58,12 @@ public class ClubController {
     ) {
         clubMemberService.joinClub(studentId, clubId);
         return ApiResponse.ok("동아리 가입 성공");
+    }
+
+    @GetMapping("/my")
+    public ApiResponse<MyClubResponse> getMyClubs(
+            @StudentId Long studentId
+    ) {
+        return ApiResponse.ok(clubMemberService.getMyClubs(studentId));
     }
 }
