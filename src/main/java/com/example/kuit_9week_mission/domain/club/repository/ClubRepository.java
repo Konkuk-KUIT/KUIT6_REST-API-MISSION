@@ -24,7 +24,7 @@ public class ClubRepository {
     );
 
     public List<Club> findClubs(Long lastId, ClubStatus status, int limit) {
-        // 첫 페이지 조회
+        // 첫 페이지 조회의 경우
         if (lastId == null) {
             String sql = "SELECT * FROM Clubs WHERE status = ? ORDER BY club_id DESC LIMIT ?";
             return jdbc.query(sql, MAPPER, status.name(), limit);
@@ -34,4 +34,13 @@ public class ClubRepository {
         return jdbc.query(sql, MAPPER, status.name(), lastId, limit);
     }
 
+    public void update(Long clubId,String name, String description) {
+        String sql = "UPDATE Clubs SET name = ?, description = ? WHERE club_id = ?";
+        jdbc.update(sql, name, description, clubId);
+    }
+
+    public void delete(Long clubId) {
+        String sql = "DELETE FROM Clubs WHERE club_id = ?";
+        jdbc.update(sql, clubId);
+    }
 }
