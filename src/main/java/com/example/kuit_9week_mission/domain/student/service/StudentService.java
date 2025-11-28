@@ -23,4 +23,11 @@ public class StudentService {
     }
 
     // TODO 4: 현재 로그인한 학생 이름 수정하기(토큰 필요) - PATCH
+    public void updateStudentName(Long studentId, String name) {
+        // 학생 존재 여부 확인
+        studentRepository.findById(studentId)
+                .orElseThrow(() -> new CustomException(ErrorCode.NOT_FOUND, new IllegalArgumentException("해당 학생이 존재하지 않습니다.")));
+        
+        studentRepository.updateName(studentId, name);
+    }
 }

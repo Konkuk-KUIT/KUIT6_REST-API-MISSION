@@ -53,3 +53,8 @@ dependencies {
 tasks.named('test') {
 	useJUnitPlatform()
 }
+
+// 경고 메시지 제거를 위한 JVM 옵션 추가
+tasks.named('bootRun') {
+	jvmArgs = ['-Xshare:off']
+}
