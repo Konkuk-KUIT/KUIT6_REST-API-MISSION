@@ -5,7 +5,6 @@ import com.example.kuit_9week_mission.global.common.response.ApiResponse;
 import com.example.kuit_9week_mission.global.common.response.ErrorCode;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
