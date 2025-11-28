@@ -1,9 +1,13 @@
 package com.example.kuit_9week_mission.domain.club.repository;
 
+import com.example.kuit_9week_mission.domain.club.model.Club;
 import com.example.kuit_9week_mission.domain.club.model.ClubStatus;
+import com.example.kuit_9week_mission.domain.club.model.JoinedClubs;
 import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
+
+import java.util.List;
 
 @Repository
 @RequiredArgsConstructor
@@ -31,5 +35,8 @@ public class ClubMemberRepository {
     }
 
     // TODO: TODO 6을 구현하기 위해선 Club_Members 와 Clubs 테이블간의 JOIN 을 적절히 활용해야한다!
-
+    public List<String> getJoinedClubs(Long studentId) {
+        String sql = "SELECT c.name FROM club_members cm JOIN clubs c ON c.club_id = cm.club_id WHERE cm.student_id = ?";
+        return jdbc.queryForList(sql, String.class, studentId);
+    }
 }

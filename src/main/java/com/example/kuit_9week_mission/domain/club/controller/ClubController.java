@@ -1,9 +1,6 @@
 package com.example.kuit_9week_mission.domain.club.controller;
 
-import com.example.kuit_9week_mission.domain.club.model.Club;
-import com.example.kuit_9week_mission.domain.club.model.ClubList;
-import com.example.kuit_9week_mission.domain.club.model.ClubStatus;
-import com.example.kuit_9week_mission.domain.club.model.ClubUpdate;
+import com.example.kuit_9week_mission.domain.club.model.*;
 import com.example.kuit_9week_mission.domain.club.service.ClubMemberService;
 import com.example.kuit_9week_mission.domain.club.service.ClubService;
 import com.example.kuit_9week_mission.global.common.auth.StudentId;
@@ -43,5 +40,11 @@ public class ClubController {
     public ApiResponse<String> joinClub(@PathVariable Long clubId, @StudentId Long studentId) {
         clubMemberService.join(studentId, clubId);
         return ApiResponse.ok("동아리 가입 성공");
+    }
+
+    @GetMapping("/all")
+    public ApiResponse<JoinedClubs> getAllJoinedClubs(@StudentId Long studentId) {
+        JoinedClubs clubs =  clubMemberService.getJoinedClubs(studentId);
+        return ApiResponse.ok(clubs);
     }
 }

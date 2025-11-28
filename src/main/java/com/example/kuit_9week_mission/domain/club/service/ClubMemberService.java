@@ -1,10 +1,14 @@
 package com.example.kuit_9week_mission.domain.club.service;
 
+import com.example.kuit_9week_mission.domain.club.model.JoinedClubs;
 import com.example.kuit_9week_mission.domain.club.repository.ClubMemberRepository;
 import com.example.kuit_9week_mission.domain.club.repository.ClubRepository;
 import com.example.kuit_9week_mission.domain.student.repository.StudentRepository;
+import com.example.kuit_9week_mission.global.common.response.ApiResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -14,7 +18,7 @@ public class ClubMemberService {
     private final ClubRepository clubRepository;
     private final ClubMemberRepository clubMemberRepository;
 
-    // TODO 5: 현재 로그인한 학생의 동아리 가입 기능 구현(토큰 필요) - POST
+    // 5: 현재 로그인한 학생의 동아리 가입 기능 구현(토큰 필요) - POST
     public void join(Long studentId, Long clubId) {
         clubMemberRepository.join(studentId, clubId);
     }
@@ -33,7 +37,11 @@ public class ClubMemberService {
      *   "timestamp": "2025-10-24T00:37:07.469931"
      * }
      */
-
+    public JoinedClubs getJoinedClubs(Long studentId) {
+        String studentName = studentRepository.getName(studentId);
+        List<String> clubNames = clubMemberRepository.getJoinedClubs(studentId);
+        return new JoinedClubs(studentName, clubNames);
+    }
 
 
 }
