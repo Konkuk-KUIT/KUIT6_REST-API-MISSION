@@ -51,7 +51,7 @@ public class ClubService {
         return new ClubList(clubs, newLastId, hasNext);
     }
 
-    // TODO 2: 동아리 정보 수정 기능 구현(토큰 불필요) - PUT
+    // 2: 동아리 정보 수정 기능 구현(토큰 불필요) - PUT
     public void clubUpdate(Long clubId, ClubUpdate clubInfo) {
         String name = clubInfo.name();
         String description = clubInfo.description();
@@ -59,5 +59,8 @@ public class ClubService {
         clubRepository.update(clubId, name, description);
     }
 
-    // TODO 3: 동아리 삭제 기능 구현(토큰 불필요) - DELETE
+    // 3: 동아리 삭제 기능 구현(토큰 불필요) - DELETE
+    public void clubDelete(Long clubId) {
+        clubRepository.delete(clubId);
+    }
 }
