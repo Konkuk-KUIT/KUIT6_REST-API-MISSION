@@ -8,6 +8,7 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
 import java.sql.ResultSet;
+import java.util.List;
 
 @Repository
 @RequiredArgsConstructor
@@ -21,5 +22,16 @@ public class ClubRepository {
             rs.getString("description"),
             ClubStatus.valueOf(rs.getString("status"))
     );
+
+    public List<Club> findClubs(Long lastId, ClubStatus status, int limit) {
+        // 첫 페이지 조회
+        if (lastId == null) {
+            String sql = "SELECT * FROM Clubs WHERE status = ? ORDER BY club_id DESC LIMIT ?";
+            return jdbc.query(sql, MAPPER, status.name(), limit);
+        }
+
+        String sql = "SELECT * FROM Clubs WHERE status = ? AND club_id < ? ORDER BY club_id DESC LIMIT ?";
+        return jdbc.query(sql, MAPPER, status.name(), lastId, limit);
+    }
 
 }
