@@ -32,4 +32,16 @@ public class StudentRepository {
         String sql = "SELECT student_id, student_number, name FROM Students WHERE student_id = ?";
         return jdbc.query(sql, MAPPER, studentId).stream().findFirst();
     }
+
+    // 이름 수정
+    public void updateName(Long studentId, String newName) {
+        String sql = "UPDATE students SET name = ? WHERE student_id = ?";
+        jdbc.update(sql, newName, studentId);
+    }
+    
+    // 이름 조회
+    public String getName(Long studentId) {
+        String sql = "SELECT name FROM Students WHERE student_id = ?";
+        return jdbc.queryForObject(sql, String.class, studentId);
+    }
 }
