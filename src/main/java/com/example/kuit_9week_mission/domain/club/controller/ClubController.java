@@ -6,6 +6,7 @@ import com.example.kuit_9week_mission.domain.club.dto.response.ClubResponse;
 import com.example.kuit_9week_mission.domain.club.dto.response.CursorResponse;
 import com.example.kuit_9week_mission.domain.club.service.ClubMemberService;
 import com.example.kuit_9week_mission.domain.club.service.ClubService;
+import com.example.kuit_9week_mission.global.common.auth.StudentId;
 import com.example.kuit_9week_mission.global.common.response.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -38,5 +39,15 @@ public class ClubController {
         clubService.deleteClub(clubId);
         return ApiResponse.ok(null);
     }
+
+    @PostMapping("/{clubId}/members")
+    public ApiResponse<Void> joinClub(
+            @PathVariable Long clubId,
+            @StudentId Long studentId) {
+        clubMemberService.joinClub(studentId, clubId);
+
+        return ApiResponse.ok(null);
+    }
+
 
 }
